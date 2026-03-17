@@ -1,0 +1,191 @@
+/* --- Imports (Montserrat, Brassie-style, & IM Fell) --- */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Montserrat:wght@300;400;700&family=IM+Fell+English&display=swap');
+
+/* --- Global Reset & Colors --- */
+:root {
+    --bg-color: #222222;
+    --flora-white: #FFF8FF;
+    --silver-sand: #B9C6C8;
+    --electric-blue: #516678;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body { 
+    background-color: var(--bg-color); 
+    color: var(--flora-white); 
+    width: 100%; 
+    min-height: 100vh; 
+    font-family: 'Montserrat', sans-serif; 
+}
+
+.layout-container { 
+    width: 100%; 
+    min-height: 100vh; 
+    position: relative; 
+    background: radial-gradient(circle at center, #2c2c2c 0%, #222222 100%); 
+    overflow-x: hidden;
+}
+
+/* --- Scanner Line --- */
+.scanner-line {
+    position: fixed;
+    top: -5%;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(to right, transparent, var(--electric-blue), var(--silver-sand), var(--electric-blue), transparent);
+    box-shadow: 0 0 15px 2px rgba(81, 102, 120, 0.4);
+    z-index: 999;
+    pointer-events: none;
+    animation: scanMove 4s linear infinite;
+    opacity: 0.6;
+}
+
+/* --- Glass Header --- */
+header.glass-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 30px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10000 !important; /* Extremely high to stay on top */
+    pointer-events: auto !important; /* Ensures it accepts clicks */
+    background: rgba(34, 34, 34, 0.8); /* Temporary: make it slightly visible to see if it's there */
+}
+
+nav a {
+    position: relative;
+    z-index: 10001; /* Higher than the header background */
+    display: inline-block; /* Makes the clickable area solid */
+    cursor: pointer;
+}
+
+/* Ensure the background images don't block clicks */
+.spine-container, .veins-background {
+    pointer-events: none !important;
+}
+
+.logo { font-size: 28px; font-weight: 700; letter-spacing: 5px; color: var(--electric-blue); text-decoration: none; text-transform: uppercase; }
+nav a { color: var(--flora-white); text-decoration: none; font-size: 13px; font-weight: 400; text-transform: uppercase; letter-spacing: 2px; margin-left: 30px; transition: 0.3s ease; opacity: 0.7; }
+nav a:hover { opacity: 1; color: var(--electric-blue); text-shadow: 0 0 8px rgba(81, 102, 120, 0.6); }
+
+/* --- Background Images --- */
+.spine-container, .veins-background { position: absolute; pointer-events: none; mix-blend-mode: screen; }
+.spine-container { bottom: -5%; left: -2%; width: 40%; z-index: 5; opacity: 0.15; }
+.spine-container img { width: 100%; mask-image: linear-gradient(to top, rgba(0,0,0,1) 70%, rgba(0,0,0,0)); }
+.veins-background { top: 15%; right: 5%; width: 65%; z-index: 1; opacity: 0.1; }
+.veins-background img { width: 100%; mask-image: radial-gradient(circle, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 80%); }
+
+/* --- Basic Information Content Styles --- */
+.info-main {
+    padding-top: 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 100px;
+}
+
+.page-title {
+    font-family: 'IM Fell English', serif;
+    font-size: 2.2rem;
+    color: var(--silver-sand);
+    letter-spacing: 4px;
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+.accordion-container {
+    width: 85%;
+    max-width: 900px;
+    z-index: 50;
+}
+
+.info-item { margin-bottom: 20px; width: 100%; }
+.accordion-input { display: none; }
+
+.capsule-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 18px 40px;
+    background: rgba(81, 102, 120, 0.1);
+    border: 1px solid var(--electric-blue);
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+}
+
+.capsule-button:hover {
+    background: rgba(81, 102, 120, 0.2);
+    box-shadow: 0 0 20px rgba(81, 102, 120, 0.3);
+}
+
+.plain-label { color: var(--silver-sand); font-weight: 300; letter-spacing: 1px; }
+.glow-label { 
+    color: var(--flora-white); 
+    font-weight: 700; 
+    margin-left: 10px; 
+    text-shadow: 0 0 10px var(--flora-white); 
+    text-transform: uppercase;
+}
+
+.description-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    background: rgba(30, 30, 30, 0.6);
+    border-radius: 0 0 25px 25px;
+    margin: 0 25px;
+}
+
+.description-content p {
+    padding: 30px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    line-height: 1.7;
+    color: var(--flora-white);
+}
+
+.accordion-input:checked ~ .description-content {
+    max-height: 600px;
+    border: 1px solid var(--electric-blue);
+    border-top: none;
+}
+
+.accordion-input:checked + .capsule-button {
+    border-radius: 25px 25px 0 0;
+    background: rgba(81, 102, 120, 0.2);
+}
+
+/* --- Animations --- */
+@keyframes scanMove {
+    0% { top: -5%; opacity: 0; }
+    15% { opacity: 0.6; }
+    85% { opacity: 0.6; }
+    100% { top: 105%; opacity: 0; }
+}
+
+@keyframes pulseGlowText { 
+    0%, 100% { text-shadow: 0 0 5px rgba(185, 198, 200, 0.3); opacity: 0.7; } 
+    50% { text-shadow: 0 0 20px rgba(185, 198, 200, 0.8); opacity: 1; } 
+}
+
+/* --- Home Page Specific (Central Terminal) --- */
+.central-terminal {
+    position: absolute; top: 60%; left: 50%; transform: translate(-50%, -50%);
+    width: 65%; text-align: center; z-index: 50; display: flex; flex-direction: column; align-items: center; gap: 15px;
+}
+.danger-wrapper { width: 60px; mix-blend-mode: screen; animation: pulseGlowDanger 3s infinite; }
+.danger-wrapper img { width: 100%; }
+.access-header { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--silver-sand); letter-spacing: 6px; animation: pulseGlowText 3s infinite; }
+.hero-text { font-family: 'Cormorant Garamond', serif; font-size: 2.4rem; margin: 10px 0; text-shadow: 2px 2px 15px #000; }
+.sub-description { font-size: 0.95rem; font-weight: 300; opacity: 0.8; max-width: 850px; }
+
+@keyframes pulseGlowDanger {
+    0%, 100% { filter: drop-shadow(0 0 5px rgba(185, 198, 200, 0.3)); transform: scale(1); }
+    50% { filter: drop-shadow(0 0 20px rgba(185, 198, 200, 1)); transform: scale(1.08); }
+}
